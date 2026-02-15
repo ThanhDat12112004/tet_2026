@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧧 Lì Xì Tết 2026 – Dương Thành Đạt ❤️ Lê Nguyên Thảo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Poppins:wght@300;400;500;600;700&family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <canvas id="confetti-canvas"></canvas>
+    <div id="floating-elements"></div>
+    <div id="fireworks-container"></div>
+
+    <!-- ===== HERO ===== -->
+    <section id="hero" class="section hero-section">
+        <div class="lantern lantern-left">🏮</div>
+        <div class="lantern lantern-right">🏮</div>
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <div class="hero-emoji">🧧</div>
+            <h1 class="hero-title"><span class="gold-text">Lì Xì Tết 2026</span></h1>
+            <p class="hero-subtitle">Dương Thành Đạt tặng Lê Nguyên Thảo</p>
+            <p class="hero-desc">
+                3 trò chơi Tết cực vui 🎮🧨<br>
+                Thắng mỗi trò → mở 1 bao lì xì bí mật!<br>
+                <span class="gold-text-sm">100K · 200K · 300K · 400K · 500K</span>
+            </p>
+            <button class="btn-start" id="btn-start"><span>🎮</span> Bắt đầu chơi</button>
+        </div>
+        <div class="scroll-hint">▼</div>
+    </section>
+
+    <!-- ===== GAME HUB ===== -->
+    <section id="game-hub" class="section hub-section hidden-section">
+        <div class="section-inner">
+            <h2 class="section-heading">🎯 Thử thách Tết</h2>
+            <p class="section-desc">Thắng mỗi trò → chọn 1 bao lì xì! (3 trò = 3 bao)</p>
+
+            <div class="wallet">
+                <div class="wallet-icon">💰</div>
+                <div class="wallet-info">
+                    <span class="wallet-label">Lì xì đã nhận:</span>
+                    <span class="wallet-amount" id="wallet-amount">0</span>
+                    <span class="wallet-unit">K</span>
+                </div>
+            </div>
+
+            <div class="games-progress" id="games-progress">
+                <div class="progress-dot active">1</div>
+                <div class="progress-line"></div>
+                <div class="progress-dot">2</div>
+                <div class="progress-line"></div>
+                <div class="progress-dot">3</div>
+            </div>
+
+            <div class="game-cards">
+                <div class="game-card" id="card-game1">
+                    <div class="game-card-icon">🧨</div>
+                    <div class="game-card-body">
+                        <h3>Đốt pháo hoa</h3>
+                        <p>Tap nhanh để đốt đủ 15 quả pháo!</p>
+                        <div class="game-card-status" id="status-game1">Chưa chơi</div>
+                    </div>
+                    <button class="btn-play" data-target="game1">Chơi ngay</button>
+                </div>
+                <div class="game-card locked" id="card-game2">
+                    <div class="game-card-icon">🧧</div>
+                    <div class="game-card-body">
+                        <h3>Bắt lì xì bay</h3>
+                        <p>Bắt 10 bao lì xì rơi từ trời!</p>
+                        <div class="game-card-status" id="status-game2">🔒 Chơi Game 1 trước</div>
+                    </div>
+                    <button class="btn-play" data-target="game2">🔒 Chơi Game 1 trước</button>
+                </div>
+                <div class="game-card locked" id="card-game3">
+                    <div class="game-card-icon">🐍</div>
+                    <div class="game-card-body">
+                        <h3>Bắt rắn vàng</h3>
+                        <p>Tap vào rắn may mắn 5 lần!</p>
+                        <div class="game-card-status" id="status-game3">🔒 Chơi Game 2 trước</div>
+                    </div>
+                    <button class="btn-play" data-target="game3">🔒 Chơi Game 2 trước</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== GAME 1: ĐỐT PHÁO HOA ===== -->
+    <section id="game1" class="section game-section hidden-section">
+        <div class="section-inner">
+            <button class="btn-back" data-back="hub">← Quay lại</button>
+            <h2 class="section-heading">🧨 Đốt pháo hoa!</h2>
+            <p class="section-desc">Tap vào pháo hoa để đốt! Đốt đủ <strong>15 quả</strong> trong <strong>12 giây</strong>!</p>
+            <div class="game-hud">
+                <span class="hud-item">🧨 <strong id="fw-count">0</strong>/15</span>
+                <span class="hud-item">⏱️ <strong id="fw-timer">12</strong>s</span>
+            </div>
+            <div class="game-arena" id="fw-arena">
+                <div class="arena-overlay" id="fw-overlay">
+                    <button class="btn-arena-start" id="fw-start-btn">🧨 Bắt đầu đốt!</button>
+                </div>
+            </div>
+            <div class="game-result" id="game1-result">
+                <p class="result-text" id="game1-result-text"></p>
+                <button class="btn-retry hidden" id="btn-retry1">🔄 Chơi lại</button>
+                <button class="btn-next hidden" id="btn-next1">🧧 Mở lì xì!</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== GAME 2: BẮT LÌ XÌ BAY ===== -->
+    <section id="game2" class="section game-section hidden-section">
+        <div class="section-inner">
+            <button class="btn-back" data-back="hub">← Quay lại</button>
+            <h2 class="section-heading">🧧 Bắt lì xì bay!</h2>
+            <p class="section-desc">Lì xì rơi từ trời! Tap để bắt <strong>10 bao</strong> trong <strong>15 giây</strong>!<br>⚠️ Tránh bom 💣!</p>
+            <div class="game-hud">
+                <span class="hud-item">🧧 <strong id="catch-count">0</strong>/10</span>
+                <span class="hud-item">⏱️ <strong id="catch-timer">15</strong>s</span>
+                <span class="hud-item">💣 <strong id="catch-bombs">0</strong></span>
+            </div>
+            <div class="game-arena" id="catch-arena">
+                <div class="arena-overlay" id="catch-overlay">
+                    <button class="btn-arena-start" id="catch-start-btn">🧧 Bắt đầu bắt!</button>
+                </div>
+            </div>
+            <div class="game-result" id="game2-result">
+                <p class="result-text" id="game2-result-text"></p>
+                <button class="btn-retry hidden" id="btn-retry2">🔄 Chơi lại</button>
+                <button class="btn-next hidden" id="btn-next2">🧧 Mở lì xì!</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== GAME 3: BẮT RẮN VÀNG ===== -->
+    <section id="game3" class="section game-section hidden-section">
+        <div class="section-inner">
+            <button class="btn-back" data-back="hub">← Quay lại</button>
+            <h2 class="section-heading">🐍 Bắt rắn vàng!</h2>
+            <p class="section-desc">Năm Tỵ! Rắn vàng chạy lung tung 🐍<br>Tap vào rắn <strong>5 lần</strong> trong <strong>15 giây</strong>!</p>
+            <div class="game-hud">
+                <span class="hud-item">🐍 <strong id="snake-count">0</strong>/5</span>
+                <span class="hud-item">⏱️ <strong id="snake-timer">15</strong>s</span>
+            </div>
+            <div class="game-arena" id="snake-arena">
+                <div class="arena-overlay" id="snake-overlay">
+                    <button class="btn-arena-start" id="snake-start-btn">🐍 Bắt đầu bắt!</button>
+                </div>
+            </div>
+            <div class="game-result" id="game3-result">
+                <p class="result-text" id="game3-result-text"></p>
+                <button class="btn-retry hidden" id="btn-retry3">🔄 Chơi lại</button>
+                <button class="btn-next hidden" id="btn-next3">🧧 Mở lì xì!</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ENVELOPE PICK ===== -->
+    <section id="envelope-pick" class="section envelope-section hidden-section">
+        <div class="section-inner">
+            <h2 class="section-heading">🧧 Chọn Bao Lì Xì!</h2>
+            <p class="section-desc" id="envelope-pick-desc">Chọn 1 trong 5 bao lì xì!</p>
+            <div class="envelopes-container" id="envelopes-container"></div>
+            <div class="envelope-result">
+                <p class="result-text" id="envelope-result-text"></p>
+                <button class="btn-next hidden" id="btn-envelope-next">→ Tiếp tục</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FINAL REVEAL — GIANT ENVELOPE ===== -->
+    <section id="final-result" class="section final-section hidden-section">
+        <div class="section-inner">
+            <!-- Phase 1: Mini summary of 3 envelopes -->
+            <div id="final-phase1" class="final-phase">
+                <h2 class="section-heading">🎊 Em đã thắng cả 3 trò!</h2>
+                <p class="section-desc">3 bao lì xì em đã mở:</p>
+                <div class="opened-envelopes" id="opened-envelopes"></div>
+                <p class="final-hint" id="final-hint">Nhấn vào bao lì xì khổng lồ bên dưới để nhận tổng thưởng!</p>
+            </div>
+
+            <!-- Phase 2: Giant Envelope -->
+            <div id="giant-envelope-wrap" class="giant-envelope-wrap">
+                <div class="giant-countdown" id="giant-countdown"></div>
+                <div class="giant-envelope" id="giant-envelope">
+                    <div class="giant-envelope-glow"></div>
+                    <div class="giant-envelope-emoji">🧧</div>
+                    <div class="giant-envelope-label">Mở ngay!</div>
+                    <div class="giant-envelope-sparkles">
+                        <span>✨</span><span>⭐</span><span>✨</span><span>💫</span><span>✨</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase 3: Total Reveal (hidden until giant envelope opened) -->
+            <div id="final-phase3" class="final-phase hidden">
+                <div class="total-reveal-box">
+                    <div class="total-stars" id="total-stars"></div>
+                    <h3 class="total-title">💰 Tổng Lì Xì Của Em 💰</h3>
+                    <div class="total-amount-reveal" id="total-amount">0K</div>
+                    <div class="total-breakdown" id="total-breakdown"></div>
+                    <p class="total-message" id="total-message"></p>
+                    <div class="love-message-box">
+                        <p class="love-message">💕 Dù số tiền bao nhiêu, điều quý giá nhất là có em bên cạnh. Chúc em năm mới thật nhiều niềm vui! 💕</p>
+                        <p class="love-sign">— Dương Thành Đạt —</p>
+                    </div>
+                </div>
+                <button class="btn-start-over" id="btn-start-over">🎮 Chơi lại từ đầu</button>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p class="footer-text">Made with ❤️ by <span class="gold-text-sm">Dương Thành Đạt</span> – Tết 2026</p>
+        <p class="footer-emoji">🧧🏮🎆</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
